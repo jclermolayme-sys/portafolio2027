@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juan Carlos Lermo Layme</title>
+<meta name="claude:search" content="Portafolio personal en español de herramientas para minería a tajo abierto. Muestra cinco proyectos de visión computacional y ocho de planeamiento, con un filtro para ver una parte o ambas y videos de cada herramienta en uso. Fondo blanco con una ilustración de un tajo en tonos cobre.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#231a16;--soft:#66554c;--line:#dfd3cb;--cu:#a8431b;--deep:#5e2413;--teal:#0b6e69}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.015em}p{max-width:66ch}
+a{color:inherit}:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;gap:0 24px;justify-content:space-between;padding-block:10px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}nav div{display:flex;flex-wrap:wrap;gap:0 22px}
+nav a:hover{color:var(--cu)}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 56px;align-items:end;padding-block:clamp(20px,4vw,52px)}
+.intro p{font-size:19px;color:var(--soft)}
+#pit{display:block;width:100%;height:clamp(270px,46vh,480px);background:#fff}
+@media(max-width:700px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header>
+<nav class="w"><div><a href="#vision">Visión</a><a href="#proyectos">Planeamiento</a></div><a href="#contacto">Contacto</a></nav>
+<div class="w intro"><h1>Juan Carlos Lermo Layme</h1>
+<p>Herramientas de visión computacional y planeamiento para minería: cámaras que detectan problemas y programas que quitan trabajo manual.</p></div>
+<svg id="pit" viewBox="0 0 1400 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de un tajo abierto visto desde arriba, con sus bancos y una malla de taladros"></svg>
+</header>
+
+<main>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:clamp(28px,4vw,48px)}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--ink)}
+button,.up{font:500 16px Archivo,Arial,sans-serif;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button:hover,.up:hover{color:var(--cu);border-color:var(--cu)}
+.seg button{border:0}.seg button[aria-pressed=true]{background:var(--cu);color:#fff}
+#aviso{color:var(--soft);font-size:15px}
+.pr{padding-block:clamp(32px,4vw,56px) clamp(20px,3vw,40px)}.pr>p{margin-top:12px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 28px;margin-top:26px}
+.grid article{grid-column:span 2}
+@media(min-width:821px){#ia article:first-child{grid-column:span 4}#lista article:nth-child(-n+2){grid-column:span 3}}
+@media(max-width:820px){.grid article{grid-column:span 3}#ia article:first-child{grid-column:1/-1}}
+@media(max-width:560px){.grid article{grid-column:1/-1}}
+.m img,.m video,.vacio{display:block;width:100%;height:clamp(200px,23vw,290px);margin-bottom:14px}
+.m img{object-fit:cover}.m video{object-fit:contain;background:#fff;border:1px solid var(--line)}
+.m video{height:clamp(210px,25vw,330px)}
+.tomas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tomas button[aria-pressed=true]{background:var(--ink);color:#fff}
+.vacio{display:grid;place-items:center;border:2px dashed var(--line);color:var(--soft);font-size:15px}
+.grid article{border-top:2px solid var(--ink);padding-top:14px}
+.grid h3{font-size:22px;line-height:1.2;margin-bottom:6px}.grid .r{color:var(--cu);font-weight:500;margin-top:4px}
+.ed{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.ed .up{position:relative;margin:0}
+.up input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.up:focus-within{outline:3px solid var(--teal);outline-offset:3px}.ed span{flex-basis:100%;font-size:15px;color:var(--soft)}
+</style>
+<div class="w bar"><div class="seg" id="seg" role="group" aria-label="Qué proyectos ver">
+<button type="button" data-g="todo" aria-pressed="true">Ambos</button><button type="button" data-g="vision" aria-pressed="false">Visión computacional</button><button type="button" data-g="proyectos" aria-pressed="false">Planeamiento</button></div>
+<p id="aviso" role="status" hidden>Sube un MP4 o WebM de hasta 32 MB en cada proyecto. Estos botones solo los ves tú y tus editores.</p></div>
+
+<section id="vision" class="w pr"><h2>Visión computacional para la operación minera</h2>
+<div id="ia" class="grid"></div></section>
+<section id="proyectos" class="w pr"><h2>Ocho herramientas para planeamiento de corto plazo</h2>
+<div id="lista" class="grid"></div></section>
+
+<style>
+footer{border-top:2px solid var(--ink);padding-block:clamp(40px,5vw,68px)}
+footer a{display:inline-flex;align-items:center;min-height:44px}footer a:hover{color:var(--cu)}footer p{margin-top:12px;font-size:19px}footer small{display:block;margin-top:32px;font-size:14px}
+</style>
+</main>
+<footer id="contacto"><div class="w"><h2>Contacto</h2>
+<p><a href="https://www.linkedin.com/in/juan-lermo/" target="_blank" rel="noopener">linkedin.com/in/juan-lermo</a><br><a href="https://wa.me/51929558249" target="_blank" rel="noopener">WhatsApp: +51 929 558 249</a></p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+/* Un video por proyecto, o varios como [archivo, nombre] */
+const LOCAL={vigia:[['vigia3','Frente'],['vigia2','Estados de carga'],['vigia4','Botadero'],['vigia1','Tajo completo']]};
+for(const k of['poligonos','plan-diario','linea-media','radio','taladros','notas','qaqc','etiquetas','faja','gets','fragmentacion','nox'])LOCAL[k]=[[k]];
+const I=[
+['vigia','vigIA: frentes de minado y descarga','Reconoce palas, volquetes, tractores, postes y luminarias. En el frente mide cuánto tiempo cada volquete espera, cuadra y carga.','Vista de un frente de minado con pala, volquetes y tractor detectados'],
+['faja','Inchancables en fajas','Detecta metales y rocas de sobretamaño sobre la faja, estima su diámetro y avisa para detenerla.','Faja transportadora con rocas de sobretamaño marcadas'],
+['gets','Dientes de cuchara (GETs)','Revisa cada diente de la cuchara y avisa si uno está roto, antes de que llegue a la chancadora.','Cuchara con sus cinco dientes detectados'],
+['fragmentacion','Fragmentación post voladura','Separa cada roca de una foto y la mide con una referencia de tamaño conocido. Se usa desde el celular.','Rocas coloreadas según su tamaño'],
+['nox','Gases NOx en voladura','Analiza el video de la voladura para ubicar los gases que se forman.','Voladura vista desde el aire']];
+const P=[
+["poligonos","Control de polígonos","Cruza polígonos, etiquetas, muestras y modelo de bloques para saber qué está minado y dónde cambió la ley.","Un solo visualizador HTML con el historial por día"],
+["plan-diario","Plan diario de producción","Toma los cortes hechos en MinePlan y calcula toneladas y leyes en una hoja editable, con fórmulas.","El plan sale a Excel con un botón"],
+["linea-media","Rampa a línea media","Detecta las rampas de un tajo desde sus curvas de nivel y genera el eje de cada una a banco medio.","Largo y pendiente de cada rampa"],
+["radio","Radio de influencia","Dibuja los radios de influencia alrededor de una voladura a partir de su polígono.","Plano listo con proyecto y fecha del disparo"],
+["taladros","Taladros perforados","Cruza el Excel de taladros perforados con la malla de diseño y agrega los que faltan.","Reporte por perforadora y proyecto"],
+["notas","Notas de campo","Reparte los puntos en el perímetro de varios polígonos a la vez y detecta bordes que no están unidos.","Puntos equidistantes y sin duplicados"],
+["qaqc","Control de muestreo QAQC","Cuenta puntos por objeto y revisa malla, cota y duplicados contra los 30 días anteriores.","Reporte con las observaciones marcadas"],
+["etiquetas","Etiquetas de malla","Cuenta los taladros de varias mallas, avisa de los encimados y actualiza la etiqueta sin perder su formato.","Todas las mallas en una sola corrida"]];
+const T={},IMG={};let assets=null,db=null,rows={};
+const card=(k,t,d,x)=>{T[k]=t;return `<article data-k="${k}"><div class="m"></div><h3>${t}</h3><p>${d}</p>${x?`<p class="r">${x}</p>`:''}<div class="ed" hidden><label class="up"><b style="font-weight:500">Subir video</b><input id="f-${k}" type="file" accept="video/mp4,video/webm" aria-label="Subir video de ${t}"></label><button type="button" class="del" hidden>Quitar video</button><span role="status"></span></div></article>`};
+$('lista').innerHTML=P.map(p=>card(...p)).join('');
+$('ia').innerHTML=I.map(([k,t,d,a])=>{IMG[k]=a;return card(k,t,d)}).join('');
+/* cada video se reproduce solo mientras esta a la vista */
+const ojo=matchMedia('(prefers-reduced-motion:reduce)').matches||!self.IntersectionObserver?null:new IntersectionObserver(L=>{for(const e of L){const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}},{threshold:.6});
+const art=k=>document.querySelector(`[data-k="${k}"]`),say=(k,t)=>art(k).querySelector('.ed span').textContent=t;
+const paint=k=>{const A=art(k),m=A.querySelector('.m'),id=rows[k]?.asset,src=/^[\w.-]+$/.test(id||'')?'/_blob/'+id:LOCAL[k]?.length?''+LOCAL[k][0][0]+'.mp4':'';
+ A.querySelector('.ed').hidden=!assets;A.querySelector('.del').hidden=!id;A.querySelector('.up b').textContent=id?'Cambiar video':'Subir video';
+ const now=src||(IMG[k]?'img':assets?'vacio':'');if(m.dataset.s===now)return;m.dataset.s=now;m.replaceChildren();
+ if(src){const v=document.createElement('video');Object.assign(v,{src,controls:true,muted:true,loop:true,playsInline:true,preload:LOCAL[k]&&!id?'none':'metadata'});v.setAttribute('aria-label','Demostración: '+T[k]);
+  if(LOCAL[k]&&!id)v.poster=`${LOCAL[k][0][0]}.jpg`;v.onerror=()=>say(k,'Tu navegador no puede reproducir este video. Expórtalo como MP4 (H.264).');m.append(v);ojo?.observe(v);
+  if(!id&&LOCAL[k]?.length>1){const g=document.createElement('div');g.className='tomas';LOCAL[k].forEach(([f,n],i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',!i);b.onclick=()=>{for(const x of g.children)x.setAttribute('aria-pressed',x===b);v.poster=`${f}.jpg`;v.src=`${f}.mp4`;v.play().catch(()=>{})};g.append(b)});m.append(g)}}
+ else if(IMG[k]){const i=new Image;i.src=`${k}.jpg`;i.alt=IMG[k];m.append(i)}
+ else if(assets){const e=document.createElement('div');e.className='vacio';e.textContent='Aquí irá el video';m.append(e)}};
+const all=()=>Object.keys(T).forEach(paint);all();
+
+const ver=g=>{for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.g===g);for(const x of['proyectos','vision'])$(x).hidden=g!=='todo'&&g!==x};
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ver(b.dataset.g)});
+document.querySelector('nav').addEventListener('click',e=>{const h=e.target.hash?.slice(1);if(h&&$(h).hidden)ver('todo')});
+
+const busy=new Set;
+document.querySelector('main').addEventListener('change',async e=>{const f=e.target.files?.[0],k=e.target.closest('article')?.dataset.k;if(!f||!k)return;e.target.value='';
+ if(busy.has(k))return;
+ if(!/^video\/(mp4|webm)$/.test(f.type))return say(k,'Ese archivo no es MP4 ni WebM. Conviértelo a MP4 y vuelve a intentar.');
+ if(f.size>32*1048576)return say(k,`Pesa ${(f.size/1048576).toFixed(0)} MB y el máximo es 32 MB. Recórtalo o bájale la calidad.`);
+ busy.add(k);say(k,`Subiendo ${f.name} (${(f.size/1048576).toFixed(1)} MB). No cierres la página.`);const old=rows[k]?.asset;let up=null;
+ try{up=await assets.upload(f);await db.doc('videos/'+k).set({asset:up.id,name:f.name});rows={...rows,[k]:{asset:up.id}};paint(k);say(k,'Video guardado.');
+  if(old&&old!==up.id)assets.delete(old).catch(()=>{})}
+ catch(x){if(up&&rows[k]?.asset!==up.id)assets.delete(up.id).catch(()=>{});say(k,'No se pudo subir: '+(x?.message||'intenta de nuevo.'))}
+ busy.delete(k)});
+document.querySelector('main').addEventListener('click',async e=>{const b=e.target.closest('.del');if(!b)return;const k=b.closest('article').dataset.k,id=rows[k]?.asset;if(!id||busy.has(k))return;
+ if(!b.dataset.ok){b.dataset.ok=1;b.textContent='¿Seguro? Quitar';setTimeout(()=>{delete b.dataset.ok;b.textContent='Quitar video'},4000);return}
+ busy.add(k);try{await db.doc('videos/'+k).delete();rows={...rows};delete rows[k];paint(k);say(k,'Video quitado.');assets.delete(id).catch(()=>{})}catch(x){say(k,'No se pudo quitar: '+(x?.message||'intenta de nuevo.'))}busy.delete(k)});
+(async()=>{if(!window.claude?.use)return;
+ db=await claude.use('db');if(!db)return;
+ db.collection('videos').onSnapshot(q=>{rows=Object.fromEntries(q.docs.filter(d=>T[d.id]).map(d=>[d.id,d.data()]));all()},()=>{});
+ assets=await claude.use('assets');if(assets){$('aviso').hidden=false;all()}})().catch(()=>{});
+
+/* tajo: curvas de nivel sobre blanco */
+const C=['#c9652f','#e28a5c','#b9552a','#d67a4b','#a74822','#c76a3d','#8f3a1b','#b45a31','#762c15','#9c4826','#5e2413'];
+const ring=(k,dx=0,dy=0)=>{const s=1-k*.083;let d='';for(let i=0;i<=90;i++){const a=i/90*2*Math.PI,r=1+.09*Math.sin(3*a+.6)+.05*Math.sin(5*a+k*.12)+.03*Math.cos(2*a);
+ d+=(i?'L':'M')+(760+k*9+dx+820*s*r*Math.cos(a)).toFixed(1)+' '+(235+k*4+dy+345*s*r*Math.sin(a)).toFixed(1)}return d+'Z'};
+let h='';C.forEach((c,k)=>{h+=`<path d="${ring(k)}" fill="#fff" stroke="${c}" stroke-width="2.5"/>`});
+h+='<path d="M-20 400C260 470 420 420 560 372S840 372 960 318 1010 214 900 190 690 178 668 232 740 290 800 268" fill="none" stroke="#5e2413" stroke-width="17" stroke-linecap="round"/><path d="M-20 400C260 470 420 420 560 372S840 372 960 318 1010 214 900 190 690 178 668 232 740 290 800 268" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>';
+for(let r=0;r<5;r++)for(let c=0;c<11;c++)h+=`<circle cx="${190+c*21+(r%2)*10}" cy="${150+r*19-c*5}" r="4.2" fill="#0b6e69"/>`;
+h+='<path d="M174 146 411 90 432 180 195 242Z" fill="none" stroke="#0b6e69" stroke-width="3"/>';
+$('pit').innerHTML=h;
+
+}
+</script></body></html>
